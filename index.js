@@ -1,6 +1,7 @@
 import readline from 'node:readline';
 import os from 'node:os';
 import { printCurrentDir } from './utils/printCurrentDir.js';
+import { handleInput } from './inputHandler.js';
 
 const args = process.argv.slice(2);
 const usernameArg = args.find(arg => arg.startsWith('--username='));
@@ -27,7 +28,6 @@ const rl = readline.createInterface({
     output: process.stdout
 });
 
-let currentDir = os.homedir();
 rl.on('line', (input) => {
     const trimmedInput = input.trim();
 
@@ -36,8 +36,7 @@ rl.on('line', (input) => {
         return;
     }
 
-    console.log(`Got input message: ${trimmedInput}`);
-    printCurrentDir(currentDir);
+    handleInput(trimmedInput);
 });
 
 rl.on('close', () => {
