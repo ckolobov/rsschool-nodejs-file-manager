@@ -1,3 +1,5 @@
+import readline from 'node:readline';
+
 const args = process.argv.slice(2);
 const usernameArg = args.find(arg => arg.startsWith('--username='));
 
@@ -14,3 +16,29 @@ if (!username) {
 }
 
 console.log(`Welcome to the File Manager, ${username}!`);
+
+const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+});
+
+rl.on('line', (input) => {
+    const trimmedInput = input.trim();
+
+    if (trimmedInput === '.exit') {
+        rl.close();
+        return;
+    }
+
+    console.log(`Got input message: ${trimmedInput}`);
+});
+
+rl.on('close', () => {
+    console.log(`Thank you for using File Manager, ${username}, goodbye!`);
+    process.exit(0);
+});
+
+process.on('SIGINT', () => {
+    console.log(`\nThank you for using File Manager, ${username}, goodbye!`);
+    process.exit(0);
+});
