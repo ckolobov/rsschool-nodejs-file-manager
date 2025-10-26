@@ -1,33 +1,43 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { finished } from 'node:stream/promises';
 import { OPERATION_FAILED_MSG } from './constants.js';
 
 export const catFile = async (filePath, currentDir) => {
-    try {
-        if (!filePath) {
-            throw new Error('File path is required');
-        }
+    if (!filePath) {
+        throw new Error('File path is required');
+    }
 
+    try {
         const targetPath = path.isAbsolute(filePath)
             ? filePath
             : path.resolve(currentDir, filePath);
 
         const readStream = fs.createReadStream(targetPath, { encoding: 'utf8' });
 
-        return new Promise((resolve, reject) => {
-            readStream.on('data', (chunk) => {
-                process.stdout.write(chunk);
-            });
+        readStream.pipe(process.stdout);
+        await finished(readStream);
 
-            readStream.on('end', () => {
-                console.log(); // Add newline at the end
-                resolve();
-            });
+        console.log(); // Add newline at the end
+    } catch (error) {
+        console.log(OPERATION_FAILED_MSG);
+    }
+};
 
-            readStream.on('error', (error) => {
-                reject(error);
-            });
-        });
+export const addFile = async (fileName, currentDir) => {
+    if (!fileName) {
+        throw new Error('File name is required');
+    }
+
+    try {
+      const targetPath = path.resolve(currentDir, fileName);
+      const writeStream = fs.createWriteStream(targetPath);
+
+      // Close the stream immediately to create an empty file
+      writeStream.end();
+
+      // Wait for the stream to finish
+      await finished(writeStream);
     } catch (error) {
         console.log(OPERATION_FAILED_MSG);
     }
