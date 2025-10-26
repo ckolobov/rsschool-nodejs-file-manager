@@ -9,5 +9,6 @@ export const SUPPORTED_COMMANDS = {
   'add': true,
   'mkdir': true,
   'rn': true,
+  'cp': true,
   'os': true,
 }

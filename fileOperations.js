@@ -75,3 +75,30 @@ export const renameFile = async (filePath, newFilename, currentDir) => {
         console.log(OPERATION_FAILED_MSG);
     }
 };
+
+export const copyFile = async (filePath, destDirectory, currentDir) => {
+    if (!filePath || !destDirectory) {
+        throw new Error('File path and destination directory are required');
+    }
+
+    try {
+        const sourcePath = path.isAbsolute(filePath)
+            ? filePath
+            : path.resolve(currentDir, filePath);
+
+        const targetDir = path.isAbsolute(destDirectory)
+            ? destDirectory
+            : path.resolve(currentDir, destDirectory);
+
+        const fileName = path.basename(sourcePath);
+        const destPath = path.resolve(targetDir, fileName);
+
+        const readStream = fs.createReadStream(sourcePath);
+        const writeStream = fs.createWriteStream(destPath);
+
+        readStream.pipe(writeStream);
+        await finished(writeStream);
+    } catch (error) {
+        console.log(OPERATION_FAILED_MSG);
+    }
+};
