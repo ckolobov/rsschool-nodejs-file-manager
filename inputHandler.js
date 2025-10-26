@@ -9,6 +9,7 @@ import {
 } from './constants.js';
 import { listDirectory } from './listDirectory.js';
 import { handleOsCommand } from './osInfo.js';
+import { catFile } from './fileOperations.js';
 
 let currentDir = os.homedir();
 
@@ -62,6 +63,18 @@ export const handleInput = async (input) => {
 
     if (command === 'ls') {
         await listDirectory(currentDir);
+    }
+
+    if (command === 'cat') {
+        if (!args[0]) {
+            console.log(INVALID_INPUT_MSG);
+        } else {
+            try {
+                await catFile(args[0], currentDir);
+            } catch {
+                console.log(OPERATION_FAILED_MSG);
+            }
+        }
     }
 
     // Handle 'os' command
