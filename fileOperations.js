@@ -122,3 +122,19 @@ export const moveFile = async (filePath, destDirectory, currentDir) => {
         console.log(OPERATION_FAILED_MSG);
     }
 };
+
+export const deleteFile = async (filePath, currentDir) => {
+    if (!filePath) {
+        throw new Error('File path is required');
+    }
+
+    try {
+        const targetPath = path.isAbsolute(filePath)
+            ? filePath
+            : path.resolve(currentDir, filePath);
+
+        await fsPromises.unlink(targetPath);
+    } catch (error) {
+        console.log(OPERATION_FAILED_MSG);
+    }
+};

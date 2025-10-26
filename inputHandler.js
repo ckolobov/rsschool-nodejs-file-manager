@@ -15,7 +15,8 @@ import {
     makeDirectory,
     renameFile,
     copyFile,
-    moveFile
+    moveFile,
+    deleteFile
 } from './fileOperations.js';
 
 let currentDir = os.homedir();
@@ -117,6 +118,14 @@ export const handleInput = async (input) => {
             console.log(INVALID_INPUT_MSG);
         } else {
             await moveFile(args[0], args[1], currentDir);
+        }
+    }
+
+    if (command === 'rm') {
+        if (!args[0]) {
+            console.log(INVALID_INPUT_MSG);
+        } else {
+            await deleteFile(args[0], currentDir);
         }
     }
 

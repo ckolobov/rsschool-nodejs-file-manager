@@ -11,5 +11,6 @@ export const SUPPORTED_COMMANDS = {
   'rn': true,
   'cp': true,
   'mv': true,
+  'rm': true,
   'os': true,
 }
