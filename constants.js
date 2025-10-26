@@ -14,4 +14,6 @@ export const SUPPORTED_COMMANDS = {
   'rm': true,
   'os': true,
   'hash': true,
+  'compress': true,
+  'decompress': true,
 }

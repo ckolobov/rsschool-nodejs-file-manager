@@ -19,6 +19,7 @@ import {
     deleteFile
 } from './fileOperations.js';
 import { hashFile } from './hashOperations.js';
+import { compressFile, decompressFile } from './compressionOperations.js';
 
 let currentDir = os.homedir();
 
@@ -144,6 +145,22 @@ export const handleInput = async (input) => {
             console.log(INVALID_INPUT_MSG);
         } else {
             await hashFile(args[0], currentDir);
+        }
+    }
+
+    if (command === 'compress') {
+        if (!args[0] || !args[1]) {
+            console.log(INVALID_INPUT_MSG);
+        } else {
+            await compressFile(args[0], args[1], currentDir);
+        }
+    }
+
+    if (command === 'decompress') {
+        if (!args[0] || !args[1]) {
+            console.log(INVALID_INPUT_MSG);
+        } else {
+            await decompressFile(args[0], args[1], currentDir);
         }
     }
 
