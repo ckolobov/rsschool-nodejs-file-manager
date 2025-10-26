@@ -2,7 +2,12 @@ import os from 'node:os';
 import path from 'node:path';
 import fs from 'node:fs/promises';
 import { printCurrentDir } from './utils/printCurrentDir.js';
-import { OPERATION_FAILED_MSG } from './constants.js';
+import {
+    INVALID_INPUT_MSG,
+    OPERATION_FAILED_MSG,
+    SUPPORTED_COMMANDS
+} from './constants.js';
+import { listDirectory } from './listDirectory.js';
 
 let currentDir = os.homedir();
 
@@ -12,8 +17,6 @@ const navigateUp = () => {
     if (parentDir !== currentDir) {
         currentDir = parentDir;
     }
-
-    printCurrentDir(currentDir);
 };
 
 const changeDirectory = async (dirPath) => {
@@ -29,10 +32,8 @@ const changeDirectory = async (dirPath) => {
         }
 
         currentDir = targetPath;
-        printCurrentDir(currentDir);
     } catch (error) {
         console.log(OPERATION_FAILED_MSG);
-        printCurrentDir(currentDir);
     }
 };
 
@@ -42,14 +43,20 @@ export const handleInput = async (input) => {
     const command = parts[0];
     const args = parts.slice(1);
 
+    if (!SUPPORTED_COMMANDS.hasOwnProperty(command)) {
+        console.log(INVALID_INPUT_MSG);
+    }
+
     if (command === 'up') {
         navigateUp();
-        return;
     }
 
     if (command === 'cd') {
         await changeDirectory(args[0]);
-        return;
+    }
+
+    if (command === 'ls') {
+        await listDirectory(currentDir);
     }
 
     printCurrentDir(currentDir);

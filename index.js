@@ -25,10 +25,13 @@ printCurrentDir(startDir);
 
 const rl = readline.createInterface({
     input: process.stdin,
-    output: process.stdout
+    output: process.stdout,
+    prompt: '> '
 });
 
-rl.on('line', (input) => {
+rl.prompt();
+
+rl.on('line', async (input) => {
     const trimmedInput = input.trim();
 
     if (trimmedInput === '.exit') {
@@ -36,7 +39,8 @@ rl.on('line', (input) => {
         return;
     }
 
-    handleInput(trimmedInput);
+    await handleInput(trimmedInput);
+    rl.prompt();
 });
 
 rl.on('close', () => {

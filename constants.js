@@ -1,1 +1,8 @@
 export const OPERATION_FAILED_MSG = 'Operation failed';
+export const INVALID_INPUT_MSG = 'Invalid input';
+
+export const SUPPORTED_COMMANDS = {
+  'up': true,
+  'cd': true,
+  'ls': true,
+}
