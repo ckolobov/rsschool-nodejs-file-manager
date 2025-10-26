@@ -7,5 +7,6 @@ export const SUPPORTED_COMMANDS = {
   'ls': true,
   'cat': true,
   'add': true,
+  'mkdir': true,
   'os': true,
 }

@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import fsPromises from 'node:fs/promises';
 import path from 'node:path';
 import { finished } from 'node:stream/promises';
 import { OPERATION_FAILED_MSG } from './constants.js';
@@ -38,6 +39,19 @@ export const addFile = async (fileName, currentDir) => {
 
       // Wait for the stream to finish
       await finished(writeStream);
+    } catch (error) {
+        console.log(OPERATION_FAILED_MSG);
+    }
+};
+
+export const makeDirectory = async (dirName, currentDir) => {
+    if (!dirName) {
+        throw new Error('Directory name is required');
+    }
+
+    try {
+        const targetPath = path.resolve(currentDir, dirName);
+        await fsPromises.mkdir(targetPath);
     } catch (error) {
         console.log(OPERATION_FAILED_MSG);
     }
