@@ -18,6 +18,7 @@ import {
     moveFile,
     deleteFile
 } from './fileOperations.js';
+import { hashFile } from './hashOperations.js';
 
 let currentDir = os.homedir();
 
@@ -135,6 +136,14 @@ export const handleInput = async (input) => {
             console.log(INVALID_INPUT_MSG);
         } else {
             handleOsCommand(args[0]);
+        }
+    }
+
+    if (command === 'hash') {
+        if (!args[0]) {
+            console.log(INVALID_INPUT_MSG);
+        } else {
+            await hashFile(args[0], currentDir);
         }
     }
 

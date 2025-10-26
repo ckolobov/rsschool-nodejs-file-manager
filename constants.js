@@ -13,4 +13,5 @@ export const SUPPORTED_COMMANDS = {
   'mv': true,
   'rm': true,
   'os': true,
+  'hash': true,
 }
