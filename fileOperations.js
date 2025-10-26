@@ -56,3 +56,22 @@ export const makeDirectory = async (dirName, currentDir) => {
         console.log(OPERATION_FAILED_MSG);
     }
 };
+
+export const renameFile = async (filePath, newFilename, currentDir) => {
+    if (!filePath || !newFilename) {
+        throw new Error('File path and new filename are required');
+    }
+
+    try {
+        const oldPath = path.isAbsolute(filePath)
+            ? filePath
+            : path.resolve(currentDir, filePath);
+
+        const dirName = path.dirname(oldPath);
+        const newPath = path.resolve(dirName, newFilename);
+
+        await fsPromises.rename(oldPath, newPath);
+    } catch (error) {
+        console.log(OPERATION_FAILED_MSG);
+    }
+};

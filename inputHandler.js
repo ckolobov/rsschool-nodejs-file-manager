@@ -9,7 +9,7 @@ import {
 } from './constants.js';
 import { listDirectory } from './listDirectory.js';
 import { handleOsCommand } from './osInfo.js';
-import { catFile, addFile, makeDirectory } from './fileOperations.js';
+import { catFile, addFile, makeDirectory, renameFile } from './fileOperations.js';
 
 let currentDir = os.homedir();
 
@@ -86,6 +86,14 @@ export const handleInput = async (input) => {
             console.log(INVALID_INPUT_MSG);
         } else {
             await makeDirectory(args[0], currentDir);
+        }
+    }
+
+    if (command === 'rn') {
+        if (!args[0] || !args[1]) {
+            console.log(INVALID_INPUT_MSG);
+        } else {
+            await renameFile(args[0], args[1], currentDir);
         }
     }
 
