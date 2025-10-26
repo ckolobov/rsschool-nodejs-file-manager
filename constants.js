@@ -5,4 +5,5 @@ export const SUPPORTED_COMMANDS = {
   'up': true,
   'cd': true,
   'ls': true,
+  'os': true,
 }

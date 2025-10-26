@@ -8,6 +8,7 @@ import {
     SUPPORTED_COMMANDS
 } from './constants.js';
 import { listDirectory } from './listDirectory.js';
+import { handleOsCommand } from './osInfo.js';
 
 let currentDir = os.homedir();
 
@@ -52,11 +53,24 @@ export const handleInput = async (input) => {
     }
 
     if (command === 'cd') {
-        await changeDirectory(args[0]);
+        if (!args[0]) {
+            console.log(INVALID_INPUT_MSG);
+        } else {
+            await changeDirectory(args[0]);
+        }
     }
 
     if (command === 'ls') {
         await listDirectory(currentDir);
+    }
+
+    // Handle 'os' command
+    if (command === 'os') {
+        if (!args[0]) {
+            console.log(INVALID_INPUT_MSG);
+        } else {
+            handleOsCommand(args[0]);
+        }
     }
 
     printCurrentDir(currentDir);
