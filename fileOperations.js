@@ -76,28 +76,48 @@ export const renameFile = async (filePath, newFilename, currentDir) => {
     }
 };
 
+const copyFileInternal = async (filePath, destDirectory, currentDir) => {
+    const sourcePath = path.isAbsolute(filePath)
+        ? filePath
+        : path.resolve(currentDir, filePath);
+
+    const targetDir = path.isAbsolute(destDirectory)
+        ? destDirectory
+        : path.resolve(currentDir, destDirectory);
+
+    const fileName = path.basename(sourcePath);
+    const destPath = path.resolve(targetDir, fileName);
+
+    const readStream = fs.createReadStream(sourcePath);
+    const writeStream = fs.createWriteStream(destPath);
+
+    readStream.pipe(writeStream);
+    await finished(writeStream);
+
+    return sourcePath;
+};
+
 export const copyFile = async (filePath, destDirectory, currentDir) => {
     if (!filePath || !destDirectory) {
         throw new Error('File path and destination directory are required');
     }
 
     try {
-        const sourcePath = path.isAbsolute(filePath)
-            ? filePath
-            : path.resolve(currentDir, filePath);
+        await copyFileInternal(filePath, destDirectory, currentDir);
+    } catch (error) {
+        console.log(OPERATION_FAILED_MSG);
+    }
+};
 
-        const targetDir = path.isAbsolute(destDirectory)
-            ? destDirectory
-            : path.resolve(currentDir, destDirectory);
+export const moveFile = async (filePath, destDirectory, currentDir) => {
+    if (!filePath || !destDirectory) {
+        throw new Error('File path and destination directory are required');
+    }
 
-        const fileName = path.basename(sourcePath);
-        const destPath = path.resolve(targetDir, fileName);
-
-        const readStream = fs.createReadStream(sourcePath);
-        const writeStream = fs.createWriteStream(destPath);
-
-        readStream.pipe(writeStream);
-        await finished(writeStream);
+    try {
+        const sourcePath = await copyFileInternal(filePath, destDirectory, currentDir);
+        // Delete the original file after successful copy
+        await fsPromises.unlink(sourcePath);
     } catch (error) {
         console.log(OPERATION_FAILED_MSG);
     }

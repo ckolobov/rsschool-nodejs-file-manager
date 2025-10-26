@@ -10,5 +10,6 @@ export const SUPPORTED_COMMANDS = {
   'mkdir': true,
   'rn': true,
   'cp': true,
+  'mv': true,
   'os': true,
 }
