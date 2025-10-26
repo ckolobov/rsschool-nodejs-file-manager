@@ -12,7 +12,7 @@ export const handleOsCommand = (arg) => {
                 const cpus = os.cpus();
                 console.log(`Overall amount of CPUs: ${cpus.length}`);
                 cpus.forEach((cpu, index) => {
-                    console.log(`CPU ${index + 1}: ${cpu.model.trim}, ${(cpu.speed / 1000).toFixed(2)} GHz`);
+                    console.log(`CPU ${index + 1}: ${cpu.model.trim()}, ${(cpu.speed / 1000).toFixed(2)} GHz`);
                 });
                 break;
 

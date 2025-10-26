@@ -50,7 +50,6 @@ const changeDirectory = async (dirPath) => {
 };
 
 export const handleInput = async (input) => {
-    console.log(`Got input message: ${input}`);
     const parts = input.split(' ');
     const command = parts[0];
     const args = parts.slice(1);
@@ -131,7 +130,6 @@ export const handleInput = async (input) => {
         }
     }
 
-    // Handle 'os' command
     if (command === 'os') {
         if (!args[0]) {
             console.log(INVALID_INPUT_MSG);

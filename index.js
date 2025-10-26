@@ -48,6 +48,11 @@ rl.on('close', () => {
     process.exit(0);
 });
 
+rl.on('SIGINT', () => {
+    console.log(`\nThank you for using File Manager, ${username}, goodbye!`);
+    process.exit(0);
+});
+
 process.on('SIGINT', () => {
     console.log(`\nThank you for using File Manager, ${username}, goodbye!`);
     process.exit(0);
